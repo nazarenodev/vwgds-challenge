@@ -1,14 +1,15 @@
 import os
 from datetime import datetime, timezone
-import boto3
 
-dynamodb = boto3.client("dynamodb")
-s3 = boto3.client("s3")
+import boto3
 
 
 def handler(event, context):
     table_name = os.environ["TABLE_NAME"]
     bucket_name = os.environ["BUCKET_NAME"]
+
+    dynamodb = boto3.client("dynamodb")
+    s3 = boto3.client("s3")
 
     total_items = 0
     response = dynamodb.scan(TableName=table_name, Select="COUNT")
