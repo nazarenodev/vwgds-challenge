@@ -1,1 +1,4 @@
-pytest==8.4.2
+-r requirements.txt
+pytest>=8.4.2
+boto>=1.34
+moto[dynamodb]>=5.0
