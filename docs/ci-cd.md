@@ -21,9 +21,10 @@ flowchart LR
     Validate --> Quality[2. Quality Gate<br/>SonarQube Scan]
     Quality --> Package[3. Package & Publish<br/>Artifactory]
     Package --> DeployDev[4. Deploy Dev<br/>Automated via OIDC]
-    DeployDev --> SmokeTest[5. Integration / Smoke Test<br/>POST /hello + Report Lambda]
-    SmokeTest --> Approval{Manual Approval<br/>Release Gate}
-    Approval --> DeployProd[6. Deploy Prod<br/>cdk deploy --require-approval]
+    DeployDev --> SmokeTest[5. Smoke Tests<br/>POST /hello + Report Lambda]
+    SmokeTest --> DeployStaging[6. Deploy Staging<br/>Pre-Prod Validation]
+    DeployStaging --> Approval{Manual Approval<br/>Release Gate}
+    Approval --> DeployProd[7. Deploy Prod<br/>cdk diff + deploy via OIDC]
 ```
 
 ---

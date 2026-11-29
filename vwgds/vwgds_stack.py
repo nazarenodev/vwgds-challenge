@@ -38,6 +38,7 @@ class VwgdsStack(Stack):
             "ReportBucket",
             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
             encryption=s3.BucketEncryption.S3_MANAGED,
+            auto_delete_objects=True,
             enforce_ssl=True,
             removal_policy=RemovalPolicy.DESTROY,
         )
